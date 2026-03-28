@@ -1,0 +1,35 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@model IEnumerable<Users>
+@* @model Pizza_App.Models.Users *@
+
+<h2>Products List</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var User in Model)
+        {
+            <tr>
+                <td>@User.First_Name</td>
+                <td>@User.Last_Name</td>
+                <td>@User.Email</td>
+                <td>@User.Role</td>
+                <td>
+                    <a class="btn btn-danger" asp-action="Delete_User" asp-route-id="@User.Id">Delete</a>
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

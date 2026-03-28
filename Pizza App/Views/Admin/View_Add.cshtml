@@ -1,0 +1,40 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@* @model List<Product> *@
+@model IEnumerable<Product>
+
+
+<h2>Products List</h2>
+
+<a class="btn btn-primary mb-3" asp-action="Add">Add New Product</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>
+                    <img src="@p.ImageUrl" width="70" height="70" />
+                </td>
+                <td>@p.Name</td>
+                <td>@p.Description</td>
+                <td>@p.Price</td>
+                <td>
+                    <a class="btn btn-danger" asp-action="Delete" asp-route-id="@p.Id">Delete</a>
+                    <a class="btn btn-warning" asp-action="Edit" asp-route-id="@p.Id">Edit</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

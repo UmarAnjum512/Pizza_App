@@ -1,0 +1,30 @@
+﻿@model List<Order>
+
+<h2 class="text-center m-3 p-3">My Orders</h2>
+
+<table class="table text-white" >
+    <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var o in Model)
+    {
+        <tr>
+            <td>@o.Product.Name</td>
+            <td>@o.Quantity</td>
+            <td>Rs @o.TotalPrice</td>
+            <td>@o.Status</td>
+
+            <td>
+                @if (o.Status == "Pending")
+                {
+                    <a asp-action="Cancel" asp-route-id="@o.Id" class="btn btn-danger btn-sm">Cancel</a>
+                }
+            </td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,127 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+@{
+    var userName = Context.Session.GetString("UserName");
+}
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<h2>Admin Dashboard</h2>
+<h3>Welcome, @userName !</h3>
+
+<div class="row mt-4">
+
+    <!-- Summary Cards -->
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Users</h5>
+                <p class="card-text" style="font-size: 24px">@ViewBag.TotalUsers</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Products</h5>
+                <p class="card-text" style="font-size: 24px">@ViewBag.TotalProducts</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Total Orders</h5>
+                <p class="card-text" style="font-size: 24px">@ViewBag.TotalOrders</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Pending Orders</h5>
+                <p class="card-text" style="font-size: 24px">@ViewBag.PendingOrders</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<hr class="my-4">
+
+<div class="row mt-4">
+
+    <!-- Bar Chart: Orders per Product -->
+    <div class="col-md-6">
+        <h4>Orders per Product</h4>
+        <canvas id="barChart"></canvas>
+    </div>
+
+    <!-- Pie Chart: Orders Status -->
+    <div class="col-md-6">
+        <h4>Orders Status</h4>
+        <canvas id="pieChart"></canvas>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // ====== Bar Chart ======
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        const barChart = new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Json.Serialize(ViewBag.OrdersPerProductNames)),
+                datasets: [{
+                    label: 'Orders Count',
+                    data: @Html.Raw(Json.Serialize(ViewBag.OrdersPerProductCount)),
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: { responsive: true, scales: { y: { beginAtZero: true } } }
+        });
+
+        // ====== Pie Chart ======
+        const pieCtx = document.getElementById('pieChart').getContext('2d');
+        const pieChart = new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Pending', 'Approved', 'Declined'],
+                datasets: [{
+                    data: [
+                        @ViewBag.PiePending,
+                        @ViewBag.PieApproved,
+                        @ViewBag.PieDeclined
+                    ],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.6)',
+                        'rgba(75, 192, 192, 0.6)',
+                        'rgba(201, 203, 207, 0.6)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: { responsive: true }
+        });
+    </script>
+}
+
+
+
+
+
+<a asp-controller="Home" asp-action="Index" >Back to Home</a>
+<br>
+<a asp-controller="Home" asp-action="Logout">Logout</a>
+

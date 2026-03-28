@@ -1,0 +1,66 @@
+﻿@model Product
+
+<div class="container mt-4">
+
+    <h2 class=" text-center m-3 p-3">Add To Cart</h2>
+    <hr />
+
+    <div class="row">
+
+        <!-- Left Side: Product Image -->
+        <div class="col-md-5">
+            <img src="@Model.ImageUrl" class="img-fluid rounded" />
+        </div>
+
+        <!-- Right Side: Form -->
+        <div class="col-md-7">
+
+            <h3>@Model.Name</h3>
+            <h5 class="text-success">Price: Rs @Model.Price</h5>
+
+            <form method="post" asp-controller="Home" asp-action="PlaceOrder">
+
+                <input type="hidden" name="productId" value="@Model.Id" />
+                <input type="hidden" id="price" value="@Model.Price" />
+
+                <div class="mb-3">
+                    <label class="form-label"><b>Quantity</b></label>
+                    <input type="number" id="quantity" name="quantity" value="1" min="1" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label"><b>Total Price</b></label>
+                    <input type="text" id="totalPrice" class="form-control" value="@Model.Price" readonly />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label"><b>Address</b></label>
+                    <input type="text" name="address" required class="form-control" placeholder="Enter Your Address" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label"><b>Phone</b></label>
+                    <input type="text" name="phone" required class="form-control" placeholder="03XXXXXXXXX" />
+                </div>
+
+                <button class="btn btn-primary mb-2">Place Order</button>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+
+<script>
+    // Auto update total price
+    const qtyInput = document.getElementById("quantity");
+    const price = document.getElementById("price").value;
+    const totalPrice = document.getElementById("totalPrice");
+
+    qtyInput.addEventListener("input", () => {
+        const q = qtyInput.value;
+        totalPrice.value = price * q;
+    });
+</script>

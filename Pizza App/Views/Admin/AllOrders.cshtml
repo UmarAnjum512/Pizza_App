@@ -1,0 +1,76 @@
+﻿@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+@* @model List<Order>
+
+<h2>All Orders</h2>
+
+<table class="table table-striped">
+<thead>
+<tr>
+    <th>User</th>
+    <th>Product</th>
+    <th>Quantity</th>
+    <th>Total Price</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+@foreach (var o in Model)
+{
+    <tr>
+        <td>@o.User.First_Name</td>
+        <td>@o.Product.Name</td>
+        <td>@o.Quantity</td>
+        <td>Rs @o.TotalPrice</td>
+        <td>@o.Status</td>
+
+        <td>
+            @if (o.Status == "Pending")
+            {
+                <a asp-action="Approve" asp-route-id="@o.Id"
+                   class="btn btn-success btn-sm">Approve</a>
+
+                <a asp-action="Decline" asp-route-id="@o.Id"
+                   class="btn btn-danger btn-sm">Decline</a>
+            }
+        </td>
+    </tr>
+}
+</tbody>
+</table> *@
+
+@model List<Order>
+
+<h2>All Orders</h2>
+
+<table class="table">
+    <tr>
+        <th>User</th>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+@foreach (var o in Model)
+{
+    <tr>
+        <td>@o.User.First_Name</td>
+        <td>@o.Product.Name</td>
+        <td>@o.Quantity</td>
+        <td>Rs @o.TotalPrice</td>
+        <td>@o.Status</td>
+
+        <td>
+                <a class="btn btn-success btn-sm" asp-action="Approve" asp-route-id="@o.Id">Approve</a>
+                <a class="btn btn-warning btn-sm" asp-action="Decline" asp-route-id="@o.Id">Decline</a>
+                <a class="btn btn-danger btn-sm" asp-action="Delete_Or" asp-route-id="@o.Id">Delete</a>
+        </td>
+    </tr>
+}
+</table>
+
